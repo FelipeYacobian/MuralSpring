@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mural</title>
+    <title th:text="#{titulo}"></title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -12,26 +12,28 @@
 
 <div th:insert="~{cabecalho :: siteHeader}"></div>
 
-<h1>Mural</h1>
+<h1 th:text="#{titulo}"></h1>
 
 <ul>
+
     <li>
-        <a th:href="@{/mensagens}">
-            Ver Mensagens
+        <a th:href="@{/mensagens}"
+           th:text="#{menu.mensagens}">
         </a>
     </li>
 
     <li>
-        <a th:href="@{/postar}">
-            Postar nova mensagem
+        <a th:href="@{/postar}"
+           th:text="#{menu.postar}">
         </a>
     </li>
 
     <li>
-        <a th:href="@{/logout}">
-            Logout
+        <a th:href="@{/logout}"
+           th:text="#{menu.logout}">
         </a>
     </li>
+
 </ul>
 
 </body>

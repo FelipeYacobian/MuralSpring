@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mural</title>
+
+    <title th:text="#{titulo}"></title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -12,9 +13,9 @@
 
 <div th:insert="~{cabecalho :: siteHeader}"></div>
 
-<h1>Mural - Cadastro</h1>
+<h1 th:text="#{cadastro.titulo}"></h1>
 
-<p>Página de cadastro.</p>
+<p th:text="#{cadastro.titulo}"></p>
 
 </body>
 </html>

@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mural</title>
+
+    <title th:text="#{titulo}"></title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -12,84 +13,63 @@
 
 <div th:insert="~{cabecalho :: siteHeader}"></div>
 
-<h1>Envie uma mensagem</h1>
+<h1 th:text="#{mensagens.titulo}"></h1>
 
 <ul>
 
     <li>
-        <a th:href="@{/}">
-            Home
+        <a th:href="@{/}"
+           th:text="#{menu.home}">
         </a>
     </li>
 
     <li>
-        <a th:href="@{/mensagens}">
-            Ver Mensagens
+        <a th:href="@{/postar}"
+           th:text="#{menu.postar}">
         </a>
     </li>
 
 </ul>
 
-<form
-        th:action="@{/postar}"
-        th:object="${sendMessageForm}"
-        method="post"
->
+<div
+        th:if="${success}"
+        th:text="${success}"
+        class="success-message">
+</div>
 
-    <label>Enviado por:</label>
+<div th:if="${#lists.isEmpty(messages)}">
 
-    <input
-            type="text"
-            th:field="*{from}"
-    >
+    <p th:text="#{mensagens.empty}"></p>
 
-    <div
-            th:if="${#fields.hasErrors('from')}"
-            th:errors="*{from}"
-            class="error-message">
-    </div>
+</div>
 
-    <label>Enviado para:</label>
+<div th:unless="${#lists.isEmpty(messages)}">
 
-    <input
-            type="text"
-            th:field="*{to}"
-    >
+    <h3
+            th:text="${'Número de mensagens: ' + messages.size()}">
+    </h3>
 
-    <div
-            th:if="${#fields.hasErrors('to')}"
-            th:errors="*{to}"
-            class="error-message">
-    </div>
+    <div th:each="msg : ${messages}">
 
-    <label>Mensagem:</label>
+        <div>
 
-    <textarea
-            th:field="*{message}"
-            rows="6">
-    </textarea>
+            <strong>De:</strong>
 
-    <div
-            th:if="${#fields.hasErrors('message')}"
-            th:errors="*{message}"
-            class="error-message">
-    </div>
+            <span th:text="${msg.from()}"></span>
 
-    <div th:if="${#fields.hasGlobalErrors()}">
+            <strong>Para:</strong>
 
-        <div
-                th:each="err : ${#fields.globalErrors()}"
-                th:text="${err}"
-                class="error-message">
+            <span th:text="${msg.to()}"></span>
+
+            (<span th:text="${msg.timestamp()}"></span>)
+
         </div>
 
+        <div th:text="${msg.message()}"></div>
+
     </div>
 
-    <button type="submit">
-        Enviar
-    </button>
-
-</form>
+</div>
 
 </body>
 </html>

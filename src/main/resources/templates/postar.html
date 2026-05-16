@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Mural</title>
+
+    <title th:text="#{titulo}"></title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -12,19 +13,19 @@
 
 <div th:insert="~{cabecalho :: siteHeader}"></div>
 
-<h1>Envie uma mensagem</h1>
+<h1 th:text="#{postar.titulo}"></h1>
 
 <ul>
 
     <li>
-        <a th:href="@{/}">
-            Home
+        <a th:href="@{/}"
+           th:text="#{menu.home}">
         </a>
     </li>
 
     <li>
-        <a th:href="@{/mensagens}">
-            Ver Mensagens
+        <a th:href="@{/mensagens}"
+           th:text="#{menu.mensagens}">
         </a>
     </li>
 
@@ -36,7 +37,7 @@
         method="post"
 >
 
-    <label>Enviado por:</label>
+    <label th:text="#{form.from}"></label>
 
     <input
             type="text"
@@ -49,7 +50,7 @@
             class="error-message">
     </div>
 
-    <label>Enviado para:</label>
+    <label th:text="#{form.to}"></label>
 
     <input
             type="text"
@@ -62,7 +63,7 @@
             class="error-message">
     </div>
 
-    <label>Mensagem:</label>
+    <label th:text="#{form.message}"></label>
 
     <textarea
             th:field="*{message}"
@@ -85,8 +86,9 @@
 
     </div>
 
-    <button type="submit">
-        Enviar
+    <button
+            type="submit"
+            th:text="#{form.send}">
     </button>
 
 </form>
