@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mural</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:insert="~{cabecalho :: siteHeader}"></div>
+
+<h1>Envie uma mensagem</h1>
+
+<ul>
+
+    <li>
+        <a th:href="@{/}">
+            Home
+        </a>
+    </li>
+
+    <li>
+        <a th:href="@{/mensagens}">
+            Ver Mensagens
+        </a>
+    </li>
+
+</ul>
+
+<form
+        th:action="@{/postar}"
+        th:object="${sendMessageForm}"
+        method="post"
+>
+
+    <label>Enviado por:</label>
+
+    <input
+            type="text"
+            th:field="*{from}"
+    >
+
+    <div
+            th:if="${#fields.hasErrors('from')}"
+            th:errors="*{from}"
+            class="error-message">
+    </div>
+
+    <label>Enviado para:</label>
+
+    <input
+            type="text"
+            th:field="*{to}"
+    >
+
+    <div
+            th:if="${#fields.hasErrors('to')}"
+            th:errors="*{to}"
+            class="error-message">
+    </div>
+
+    <label>Mensagem:</label>
+
+    <textarea
+            th:field="*{message}"
+            rows="6">
+    </textarea>
+
+    <div
+            th:if="${#fields.hasErrors('message')}"
+            th:errors="*{message}"
+            class="error-message">
+    </div>
+
+    <div th:if="${#fields.hasGlobalErrors()}">
+
+        <div
+                th:each="err : ${#fields.globalErrors()}"
+                th:text="${err}"
+                class="error-message">
+        </div>
+
+    </div>
+
+    <button type="submit">
+        Enviar
+    </button>
+
+</form>
+
+</body>
+</html>

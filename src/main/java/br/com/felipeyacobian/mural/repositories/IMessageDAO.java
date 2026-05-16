@@ -1,0 +1,17 @@
+package br.com.felipeyacobian.mural.repositories;
+
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+
+import java.util.List;
+
+public interface IMessageDAO
+        extends CrudRepository<Message, Long> {
+
+    @Query("""
+            SELECT m
+            FROM Message m
+            ORDER BY m.id DESC
+            """)
+    List<Message> findAllOrderedByIdDesc();
+}
